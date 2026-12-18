@@ -2,15 +2,23 @@
 
 A personal Hyprland desktop shell for the Asus Zenbook Duo, built on Quickshell.
 
-> **HyprDuo is built on [caelestia-shell](https://github.com/caelestia-dots/shell) by the
-> [caelestia-dots](https://github.com/caelestia-dots) team.** Almost everything you see (the bar, drawers,
-> dashboard, launcher, notifications, lock screen, settings, the Material You theming and the C++ plugins)
-> is their work. HyprDuo adds Zenbook Duo features and personal changes on top. If you like how it looks,
-> go star and support the original.
+## What HyprDuo adds
 
-HyprDuo started as a fork of [caelestia-shell](https://github.com/caelestia-dots/shell) 2.6.0
-(GPL-3.0) and keeps that licence. Its C++ QML plugins (`HyprDuo.*`) are built from the
-pinned upstream source here, so caelestia package updates no longer affect it.
+- **Top-bar island**: music strip with live visualiser and swipe to skip, clock and calendar
+  events, and quick notices (new song, charging, Bluetooth, Caps Lock)
+- **Control Center** (top right): Wi-Fi, Bluetooth, focus, keep-awake, game mode, display, sound and screen recording
+- **Command bar** (Super+Space): apps, calculator, conversions and system commands
+- **App Library** (tap Super): suggestions, category folders and an A–Z list
+- **Dock** that grows out of the screen frame, plus a **workspace overview** with live previews and drag-to-move
+- **Desktop widgets**, a **key HUD** (volume, brightness, mic, keyboard light, touchpad)
+- **Zenbook Duo support**: Duo Controls app, on-screen key display, per-screen workspace numbering,
+  windows that follow when the second screen turns off
+- **Login screen** for greetd that matches the shell (`greeter/`)
+- Fixes: Bluetooth devices trusted and connected after pairing, Wi-Fi password prompt without KDE
+
+HyprDuo is based on [caelestia-shell](https://github.com/caelestia-dots/shell) v2.6.0 by caelestia-dots,
+modified from December 2026 on and released under the same GPL-3.0 licence. Its C++ QML plugins (`HyprDuo.*`)
+are built from that source here, so caelestia package updates no longer affect it.
 
 | Path | What |
 |---|---|
@@ -29,19 +37,13 @@ Still shared with caelestia-cli (kept installed): settings in `~/.config/caelest
 
 ## Credits
 
-- **[caelestia-shell](https://github.com/caelestia-dots/shell)** by [caelestia-dots](https://github.com/caelestia-dots):
-  the shell HyprDuo is forked from (v2.6.0), including its QML and C++ plugins. Licensed GPL-3.0, which HyprDuo keeps
-  (see `LICENSE`). All upstream design and code credit belongs to them.
-- **[caelestia-cli](https://github.com/caelestia-dots/cli)** by caelestia-dots: still used for wallpapers, colour
-  schemes, screenshots, recording, clipboard and emoji.
-- **[Quickshell](https://quickshell.org)** by [@outfoxxed](https://github.com/outfoxxed):
-  the toolkit everything runs on.
-- Projects caelestia credits as inspiration: [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
-  (also the inspiration for HyprDuo's desktop widgets) and [Axenide/Ax-Shell](https://github.com/Axenide/Ax-Shell).
-- Bundled: [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) (SIL Open Font License,
-  `shell/assets/google-sans-flex/LICENSE`) and rgbcx
-  by Richard Geldreich (public domain / MIT, `plugin/3rdparty/rgbcx/LICENSE`).
-- Icons: [Material Symbols](https://fonts.google.com/icons) by Google (Apache 2.0).
+- Based on **[caelestia-shell](https://github.com/caelestia-dots/shell)** by caelestia-dots (GPL-3.0).
+  [caelestia-cli](https://github.com/caelestia-dots/cli) is used for wallpapers, colour schemes, screenshots and recording.
+- Runs on **[Quickshell](https://quickshell.org)** by [@outfoxxed](https://github.com/outfoxxed).
+- Inspiration: [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (desktop widgets) and
+  [Axenide/Ax-Shell](https://github.com/Axenide/Ax-Shell).
+- Bundled: Google Sans Flex (SIL Open Font License) and rgbcx by Richard Geldreich (public domain / MIT).
+  Icons: Material Symbols by Google (Apache 2.0).
 
 ## Licence
 
