@@ -1,0 +1,11 @@
+qml_module(hyprduo-models
+    URI HyprDuo.Models
+    SOURCES
+        filesystemmodel.cpp
+        appdb.cpp
+    LIBRARIES
+        Qt::Gui
+        Qt::Multimedia
+        Qt::Concurrent
+        Qt::Sql
+)

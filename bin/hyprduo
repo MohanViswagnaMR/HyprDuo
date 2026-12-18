@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# HyprDuo — a personal Hyprland shell (forked from caelestia-shell 2.6.0, GPL-3.0).
+#   hyprduo shell [-d]            start the shell (-d: detached)
+#   hyprduo shell restart|kill    restart / stop every instance
+#   hyprduo shell log|show        print the log / the IPC targets
+#   hyprduo shell <target> <fn> [args...]   IPC call, e.g. hyprduo shell drawers toggle dashboard
+#   hyprduo version               print versions
+#   hyprduo rebuild               rebuild + reinstall the C++ plugins (after Qt/library updates), then restart
+#   hyprduo <anything else>       handed to caelestia-cli (wallpaper, scheme, record, screenshot, emoji, clipboard…)
+set -euo pipefail
+
+CFG=hyprduo
+export QML_IMPORT_PATH="$HOME/.local/lib/qt6/qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+export HYPRDUO_LIB_DIR="$HOME/.local/lib/hyprduo"
+
+pids() {
+    qs -c "$CFG" list -j 2>/dev/null | python3 -c '
+import json, sys
+t = sys.stdin.read().strip()
+try:
+    for i in json.loads(t): print(i["pid"])
+except Exception: pass'
+}
+
+stop() {
+    local p
+    for p in $(pids); do qs -c "$CFG" kill --pid "$p" >/dev/null 2>&1 || true; done
+    for _ in $(seq 50); do [ -z "$(pids)" ] && return 0; sleep 0.1; done
+    for p in $(pids); do kill -9 "$p" 2>/dev/null || true; done
+}
+
+start() {
+    if [ "${1:-}" = "-d" ]; then exec qs -c "$CFG" -n -d; else exec qs -c "$CFG" -n; fi
+}
+
+cmd=${1:-}
+[ $# -gt 0 ] && shift
+case "$cmd" in
+    shell)
+        case "${1:-}" in
+            ""|-d)    start "${1:-}" ;;
+            restart)  stop; start -d ;;
+            kill)     stop ;;
+            log)      exec qs -c "$CFG" log ;;
+            show)     exec qs -c "$CFG" ipc show ;;
+            *)        exec qs -c "$CFG" ipc call "$@" ;;
+        esac ;;
+    version|--version)
+        echo "HyprDuo $("$HYPRDUO_LIB_DIR/version" 2>/dev/null | awk '/^Version/{print $2}')"
+        qs --version 2>/dev/null | head -1 ;;
+    rebuild)
+        repo=$(dirname "$(dirname "$(readlink -f "$0")")")
+        cmake --build "$repo/build" && cmake --install "$repo/build" >/dev/null && echo "HyprDuo plugins rebuilt." \
+            && { [ -n "$(pids)" ] && hyprctl eval 'hl.exec_cmd("hyprduo shell restart")' >/dev/null || true; } ;;
+    ""|-h|--help)
+        sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' ;;
+    screenshot)
+        # caelestia-cli's region screenshot talks to `qs -c caelestia`; use HyprDuo's picker instead.
+        if [ "${1:-}" = "-r" ] || [ "${1:-}" = "--region" ]; then exec qs -c "$CFG" ipc call picker open; fi
+        exec caelestia screenshot "$@" ;;
+    *)
+        exec caelestia "$cmd" "$@" ;;
+esac
